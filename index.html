@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b237a"><title>Royal Homes Finders - Book House Hunting</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f5f2f8;color:#222}header{background:#4b237a;color:#fff;padding:24px 18px;text-align:center}header h1{margin:0;font-size:25px}header p{margin:8px 0 0}main{max-width:620px;margin:auto;padding:16px}.card{background:#fff;padding:20px;border-radius:16px;box-shadow:0 3px 15px #0001}h2{color:#4b237a;margin-top:0}label{font-weight:bold;display:block;margin-top:14px}input,select,textarea{width:100%;padding:13px;margin-top:6px;border:1px solid #ccc;border-radius:10px;font-size:16px}button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:#25D366;color:#fff;font-size:17px;font-weight:bold}.notice{background:#eee6f5;padding:12px;border-radius:10px;margin:14px 0}.small{font-size:13px;color:#666}.success{display:none;text-align:center}
+</style></head><body>
+<header><h1>ROYAL HOMES FINDERS</h1><p>House Hunting & House Viewing Services</p></header>
+<main><div class="card" id="formCard"><h2>Book House Hunting</h2>
+<p>Fill in your details below. After submitting, WhatsApp will open with your booking information.</p>
+<div class="notice"><b>House-hunting fee:</b> KSh 2,000</div>
+<label>Full Name<input id="name" placeholder="Your full name"></label>
+<label>Phone Number<input id="phone" type="tel" placeholder="07xx xxx xxx"></label>
+<label>Preferred Location<input id="location" placeholder="e.g. Kasarani, Roysambu"></label>
+<label>House Type<select id="house"><option>Single room</option><option>Bedsitter</option><option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option></select></label>
+<label>M-Pesa Transaction Code<input id="mpesa" placeholder="Enter payment code"></label>
+<label>Preferred Viewing Date<input id="date" type="date"></label>
+<label>Additional Request<textarea id="notes" rows="4" placeholder="Tell us anything else we should know"></textarea></label>
+<button onclick="book()">SUBMIT BOOKING VIA WHATSAPP</button>
+<p class="small">By submitting, you agree that Royal Homes Finders may use these details to arrange your house-hunting service.</p>
+</div>
+<div class="card success" id="success"><h2>Booking Prepared ✅</h2><p>WhatsApp should now open. Tap <b>Send</b> to send your booking to Royal Homes Finders.</p></div>
+</main>
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function book(){
+ const name=v('name'),phone=v('phone'),location=v('location');
+ if(!name||!phone||!location){alert('Please enter your name, phone number and preferred location.');return}
+ const msg=`ROYAL HOMES FINDERS - HOUSE HUNTING BOOKING
+
+Name: ${name}
+Phone: ${phone}
+Preferred location: ${location}
+House type: ${v('house')}
+House-hunting fee: KSh 2,000
+M-Pesa transaction code: ${v('mpesa')||'Not provided'}
+Preferred viewing date: ${v('date')||'Not specified'}
+Additional request: ${v('notes')||'None'}
+
+Please confirm my house-hunting booking.`;
+ document.getElementById('formCard').style.display='none';
+ document.getElementById('success').style.display='block';
+ window.location.href='https://wa.me/254118823671?text='+encodeURIComponent(msg);
+}
+</script></body></html>
